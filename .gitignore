@@ -1,0 +1,5 @@
+predict_service/data/
+predict_service/datasets_yolo/
+predict_service/.venv
+predict_service/weights/
+auth_service/.venv
