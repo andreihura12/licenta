@@ -89,7 +89,17 @@ async def get_history(
         db: Session = Depends(get_db),
         current_user_id: int = Depends(get_current_user_id),
 ):
-    return db.query(models.Prediction).filter(models.Prediction.user_id == current_user_id).all()
+    history_entries= db.query(models.Prediction).filter(models.Prediction.user_id == current_user_id).all()
+
+    return[
+        {
+            "id": entry.id,
+            "filename": entry.filename,
+            "timestamp": entry.timestamp,
+            "top_predictions":entry.all_predictions
+        }
+        for entry in history_entries
+    ]
 
 
 '''@router.post("/video", response_model=schemas.PredictionOut)

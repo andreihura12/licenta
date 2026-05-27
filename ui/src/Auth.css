@@ -1,0 +1,117 @@
+
+
+.auth-card {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-line);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 400px;
+  margin: 40px auto;
+  box-sizing: border-box;
+}
+
+/* Integrare cu Modul Întunecat */
+.dark-theme .auth-card {
+  background-color: #292a2d;
+  border-color: var(--border-line);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.landing-view h2, .auth-title {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.landing-view p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.dark-theme .landing-view p {
+  color: #aaa;
+}
+
+.auth-button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Al doilea buton de pe ecranul de bun venit (Creează Cont) */
+.scan-button.secondary {
+  background-color: transparent;
+  color: #007bff;
+  border: 2px solid #007bff;
+}
+
+.scan-button.secondary:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.auth-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.input-field label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #555;
+  letter-spacing: 0.5px;
+}
+
+.dark-theme .input-field label {
+  color: #bbb;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  font-size: 15px;
+  background-color: #fff;
+  color: #202124;
+  box-sizing: border-box;
+}
+
+.dark-theme .auth-input {
+  background-color: #202124;
+  color: #fff;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: #007bff;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  transition: opacity 0.2s;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+}

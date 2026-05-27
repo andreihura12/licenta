@@ -1,6 +1,8 @@
 import logo from './logo.svg';
 import './App.css';
-import React, {useState, useRef} from 'react';
+import Auth from './Auth'
+import React, {useState, useRef, useEffect} from 'react';
+import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
 
 const PredictionItem=({pred,index})=>{
@@ -8,7 +10,7 @@ const PredictionItem=({pred,index})=>{
 
   return(
     <li className={`prediction-item ${index===0? 'top-match': ''}`}>
-      <div class-name="prediction-header-container">
+      <div className="prediction-header-container">
         <div className={`prediction-header ${index===0? 'bold': ''}`}>
           <span>{index+1}. {pred.car_model}</span>
           <span>{(pred.confidence*100).toFixed(2)}%</span>
@@ -41,15 +43,34 @@ const PredictionItem=({pred,index})=>{
   );
 };
 
-function App() {
+const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
+  const [view, setView]=useState('scan'); 
   const [file, setFile]=useState(null);
   const [preview, setPreview]=useState(null);
   const [result, setResult]=useState(null)
   const [loading, setLoading]=useState(false);
-  const [darkMode, setDarkMode]=useState(true);
+  const [history, setHistory]=useState([]); 
   const fileInputRef=useRef(null);
 
-  const handleUpload = async () =>{
+
+  const fetchHistory = async () => {
+    try {
+      const response = await axios.get('http://127.0.0.1:8002/predict/history', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+  
+      const sortedHistory = response.data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      setHistory(sortedHistory);
+      setView('history'); 
+    } catch (error) {
+      console.error("Error fetching history: ", error);
+      alert("Could not retrieve history from server.");
+    }
+  };
+
+  const handleUpload = async () => {
     if(!file) return alert("No image input");
 
     const formData=new FormData();
@@ -57,11 +78,21 @@ function App() {
 
     setLoading(true);
     try{
-      const response=await axios.post('http://127.0.0.1:8002/predict/', formData );
+      const response=await axios.post('http://127.0.0.1:8002/predict/', formData,{
+       headers:{
+        'Content-Type':'multipart/form-data',
+        'Authorization':`Bearer ${token}`
+       }
+      });
       setResult(response.data);
     } catch (error){
       console.error("Upload error: ", error);
-      alert("Somthing is wrong with the server.");
+      if(error.response?.status===401){
+        alert("Unauthorised or expired session. Please sign in again.");
+        handleLogout();
+      }else{
+        alert("Something is wrong with the server");
+      }
     }
     setLoading(false);
   };
@@ -84,72 +115,176 @@ function App() {
     }
   };
 
-  const toggleTheme=()=>{
-    setDarkMode(!darkMode)
-  };
-
  return(
    <div className={`app-container ${darkMode? 'dark-theme': ''}`}>
     <header className= "welcome-header">
-     <h1>Welcome to car recognition</h1>
-     <button className="theme-toggle-btn" onClick={toggleTheme}>
-        {darkMode ? 'Dark Mode: ON': 'Dark Mode: OFF'}
-     </button>
-    </header>
-    <main className="content-body">
-     <div className="upload-section">
-       {preview && (
-        <div className="image-preview-container">
-          <img src={preview} alt="Selected car preview" className="input-preview-img"/>
-          <button
-            className="remove-image-btn"
-            onClick={clearFile}
-            title="Remove Image"
-          >
-            &times;
-          </button>
+     <div className="header-left">
+      {username && (
+        <div className="user-nav-container">
+          <span className="welcome-user-text">Welcome, <strong className="user-highlight">{username}</strong>!</span>
+          {view === 'scan' ? (
+            <button className="history-toggle-btn" onClick={fetchHistory}>
+              View History
+            </button>
+          ) : (
+            <button className="history-toggle-btn back-btn" onClick={() => setView('scan')}>
+              Back to Scan
+            </button>
+          )}
         </div>
-       )}
-       {!preview && (
-        <input
-         ref={fileInputRef}
-         className="file-input"
-         type="file"
-         accept="image/*"
-         onChange={handleFileChange}
-        />
-       )}
-
-       <br /><br />
-
-       <button
-         onClick={handleUpload}
-         disabled={loading}
-         className="scan-button"
-       >
-         {loading ? "Processing..." : "Scan car"}
-       </button>
+      )}
      </div>
 
-     {result && (
-       <div className="results-card">
-         <h3>Results for <span className="filename-highlight">{result.filename}</span></h3>
-         <hr />
+     <h1>{view === 'scan' ? 'Main page' : 'History'}</h1>
 
-         <ul className="prediction-list">
-          {result.top_predictions.map((pred,index)=>(
-            <PredictionItem
-             key={index}
-             pred={pred}
-             index={index}
+     <div className="header-controls">
+      <button className="theme-toggle-btn" onClick={toggleTheme}>
+        {darkMode ? 'Dark Mode: ON': 'Dark Mode: OFF'}
+      </button>
+      <button className="logout-btn" onClick={handleLogout}>
+        Disconnect
+      </button>
+     </div>
+    </header>
+    
+    <main className="content-body">
+      {view === 'scan' ? (
+        
+        <div className="animated-fade-in">
+          <div className="upload-section">
+            {preview && (
+             <div className="image-preview-container">
+               <img src={preview} alt="Selected car preview" className="input-preview-img"/>
+               <button
+                 className="remove-image-btn"
+                 onClick={clearFile}
+                 title="Remove Image"
+               >
+                 &times;
+               </button>
+             </div>
+            )}
+            {!preview && (
+             <input
+              ref={fileInputRef}
+              className="file-input"
+              type="file"
+              accept="image/*"
+              onChange={handleFileChange}
              />
-          ))}
-         </ul>
+            )}
+
+            <br /><br />
+
+            <button
+               onClick={handleUpload}
+               disabled={loading}
+               className="scan-button"
+            >
+               {loading ? "Processing..." : "Scan car"}
+            </button>
+          </div>
+
+          {result && (
+            <div className="results-card">
+               <h3>Results for <span className="filename-highlight">{result.filename}</span></h3>
+               <hr />
+
+               <ul className="prediction-list">
+                {result.top_predictions.map((pred,index)=>(
+                  <PredictionItem
+                   key={index}
+                   pred={pred}
+                   index={index}
+                   />
+                ))}
+               </ul>
+             </div>
+          )}
         </div>
-     )}
-   </main>
-  </div>
+      ) : (
+      
+
+        <div className="history-section animated-fade-in">
+          {history.length === 0 ? (
+            <div className="results-card" >
+              <p>No scans found in your history.</p>
+            </div>
+          ) : (
+            history.map((entry) => (
+              <div key={entry.id} className="results-card" >
+                <h3>
+                  Scan Date: <span className="filename-highlight">
+                    {new Date(entry.timestamp + 'Z').toLocaleString('ro-RO')}
+                  </span>
+                </h3>
+                <hr />
+
+                <ul className="prediction-list">
+                  {entry.top_predictions.map((pred, index) => (
+                    <PredictionItem
+                      key={index}
+                      pred={pred}
+                      index={index}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </main>
+   </div>
  );
+};
+
+function App(){
+  const [token, setToken]=useState(localStorage.getItem('token'));
+  const [darkMode, setDarkMode]=useState(true);
+  const [username, setUsername]= useState('');
+
+  useEffect(() => {
+    const storedToken=localStorage.getItem('token');
+
+    if(storedToken){
+      try{
+        const decodedToken=jwtDecode(storedToken);
+        const currentTime=Date.now()/1000;
+
+        if(decodedToken.exp<currentTime){
+          alert("Session expired! Please log in again.")
+          handleLogout();
+        }else{
+          setUsername(decodedToken.username || "Utilizator");
+        }
+      }catch(error){
+        console.error("Cannot validate token: ",error);
+        localStorage.removeItem('token');
+        setToken(null);
+      }
+    }
+  }, [token]);
+
+  const toggleTheme=()=>{
+    setDarkMode(!darkMode);
+  };
+
+  const handleLogout=()=>{
+    localStorage.removeItem('token');
+    setToken(null);
+    setUsername('');
+  };
+
+  return(
+    <>
+      {!token ? (
+        <Auth setToken={setToken} darkMode={darkMode} toggleTheme={toggleTheme}/>
+      ) :(
+        <MainApp token={token} username={username} handleLogout={handleLogout} darkMode={darkMode} toggleTheme={toggleTheme}/>
+      )}
+    </>
+  );
 }
 
 export default App;
