@@ -248,7 +248,7 @@ h1{
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  background-color: rgba(255, 59, 48, 0.85); /* Roșu intens tip iOS/macOS */
+  background-color: rgba(255, 59, 48, 0.85); 
   color: white;
   border: none;
   font-size: 24px;

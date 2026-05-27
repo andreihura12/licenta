@@ -34,6 +34,7 @@ const Auth = ({ setToken, darkMode, toggleTheme }) => {
   return (
     <div className={`app-container ${darkMode ? 'dark-theme' : ''}`}>
       <header className="welcome-header">
+        <div className="header-left"></div>
         <h1>Welcome to car recognition</h1>
         <div className="header-controls">
           <button className="theme-toggle-btn" onClick={toggleTheme}>

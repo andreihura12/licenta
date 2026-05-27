@@ -1,4 +1,7 @@
-
+.welcome-header h1 {
+  text-align: center;
+  width: 100%;
+}
 
 .auth-card {
   background-color: #ffffff;
@@ -12,7 +15,6 @@
   box-sizing: border-box;
 }
 
-/* Integrare cu Modul Întunecat */
 .dark-theme .auth-card {
   background-color: #292a2d;
   border-color: var(--border-line);
@@ -42,7 +44,6 @@
   gap: 12px;
 }
 
-/* Al doilea buton de pe ecranul de bun venit (Creează Cont) */
 .scan-button.secondary {
   background-color: transparent;
   color: #007bff;
