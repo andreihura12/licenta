@@ -15,15 +15,22 @@ const PredictionItem=({pred,index})=>{
           <span>{index+1}. {pred.car_model}</span>
           <span>{(pred.confidence*100).toFixed(2)}%</span>
         </div>
+        <div className="prediction-actions-wrapper">
+          {pred.similar_images && pred.similar_images.length>0 && (
+            <button
+            className="toggle-photos-btn"
+            onClick={()=>setShowPhotos(!showPhotos)}
+            >
+              {showPhotos ? "Hide similar photos": "Show similar photos"}
+            </button>
+          )}
 
-        {pred.similar_images && pred.similar_images.length>0 && (
-          <button
-           className="toggle-photos-btn"
-           onClick={()=>setShowPhotos(!showPhotos)}
-          >
-            {showPhotos ? "Hide similar photos": "Show similar photos"}
-          </button>
-        )}
+          {pred.euro_class&&(
+            <div className="euro-badge-textbox">
+              {pred.euro_class}
+            </div>
+          )}
+        </div>
       </div>
 
       {showPhotos && pred.similar_images &&(
@@ -50,6 +57,7 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
   const [result, setResult]=useState(null)
   const [loading, setLoading]=useState(false);
   const [history, setHistory]=useState([]); 
+  const [errorMsg, setErrorMsg]=useState(null);
   const fileInputRef=useRef(null);
 
 
@@ -77,6 +85,7 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
     formData.append('file', file);
 
     setLoading(true);
+    setErrorMsg(null);
     try{
       const response=await axios.post('http://127.0.0.1:8002/predict/', formData,{
        headers:{
@@ -87,9 +96,13 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
       setResult(response.data);
     } catch (error){
       console.error("Upload error: ", error);
+      setResult(null);
+
       if(error.response?.status===401){
         alert("Unauthorised or expired session. Please sign in again.");
         handleLogout();
+      }else if(error.response?.status===400){
+        setErrorMsg(error.response.data.detail || "No car found! Please try again.");
       }else{
         alert("Something is wrong with the server");
       }
@@ -103,6 +116,7 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
       setFile(selectedFile);
       setPreview(URL.createObjectURL(selectedFile));
       setResult(null);
+      setErrorMsg(null);
     }
   };
 
@@ -110,6 +124,7 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
     setFile(null);
     setPreview(null);
     setResult(null);
+    setErrorMsg(null);
     if (fileInputRef.current){
       fileInputRef.current.value="";
     }
@@ -189,7 +204,12 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
             <div className="results-card">
                <h3>Results for <span className="filename-highlight">{result.filename}</span></h3>
                <hr />
-
+              
+               {result.warning &&(
+                <p className="low-confidence-text">
+                  {result.warning}
+                </p>
+               )}
                <ul className="prediction-list">
                 {result.top_predictions.map((pred,index)=>(
                   <PredictionItem
@@ -200,6 +220,17 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
                 ))}
                </ul>
              </div>
+          )}
+          {errorMsg && (
+            <div className="results-card error-card">
+              <div className="error-container">
+                <span className="error-icon"></span>
+                <h3 className="error-title">Validation Alert</h3>
+                <p className="error-text">
+                  {errorMsg}
+                </p>
+              </div>
+            </div>
           )}
         </div>
       ) : (
@@ -220,6 +251,22 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
                 </h3>
                 <hr />
 
+                {entry.image_url && (
+                  <div className="history-image-container">
+                    <img 
+                      src={entry.image_url} 
+                      alt="Scanned car preview" 
+                      className="history-preview-img" 
+                    />
+                  </div>
+                )}
+                
+                {entry.warning && (
+                  <p className="low-confidence-text">
+                    {entry.warning}
+                  </p>
+                )}
+                
                 <ul className="prediction-list">
                   {entry.top_predictions.map((pred, index) => (
                     <PredictionItem
@@ -253,7 +300,6 @@ function App(){
         const currentTime=Date.now()/1000;
 
         if(decodedToken.exp<currentTime){
-          alert("Session expired! Please log in again.")
           handleLogout();
         }else{
           setUsername(decodedToken.username || "Utilizator");

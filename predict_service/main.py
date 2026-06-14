@@ -6,7 +6,7 @@ import database, models, controller
 app=FastAPI(title="Car Recognition")
 
 app.mount("/datasets_yolo", StaticFiles(directory="datasets_yolo"), name="datasets_yolo")
-
+app.mount("/salvate_istoric", StaticFiles(directory="salvate_istoric"), name="salvate_istoric")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
