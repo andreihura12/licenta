@@ -49,17 +49,19 @@ def get_similar_images_from_val(car_model:str):
 
 def determina_subnorma_euro6(car_model_str: str) -> str | None:
     model_upper = car_model_str.upper()
-    import re
 
-    ani_gasiti = [int(an) for an in re.findall(r'\b(199[0-9]|20[0-2][0-9])\b', model_upper)]
+
+    import re
+    toate_cifrele = re.findall(r'\d+', model_upper)
+
+    ani_gasiti = [int(num) for num in toate_cifrele if 1990 <= int(num) <= 2026]
+
     an_start = None
     an_final = None
 
     if "PRESENT" in model_upper:
-        match_present = re.search(r'\b(199[0-9]|20[0-2][0-9])\b', model_upper)
-        if match_present:
-            an_start = int(match_present.group(1))
-            an_final = 2026
+        an_start = ani_gasiti[0] if ani_gasiti else 2000
+        an_final = 2026
     elif len(ani_gasiti) >= 2:
         an_start = min(ani_gasiti)
         an_final = max(ani_gasiti)
@@ -67,7 +69,7 @@ def determina_subnorma_euro6(car_model_str: str) -> str | None:
         an_start = ani_gasiti[0]
         an_final = ani_gasiti[0]
 
-    if not an_start:
+    if an_start is None:
         return "Euro 6a/6b"
 
     grila_norme = [

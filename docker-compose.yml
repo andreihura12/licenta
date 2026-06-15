@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  auth_service:
+    build:
+      context: .
+      dockerfile: auth_service/Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./auth_service/auth:/app/auth
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  predict_service:
+    build:
+      context: .
+      dockerfile: predict_service/Dockerfile
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./predict_service/salvate_istoric:/app/salvate_istoric
+      - ./predict_service/history:/app/history
+      - ./predict_service/datasets_yolo:/app/datasets_yolo
+      - ./predict_service/weights:/app/weights
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth_service
+      - predict_service
+    environment:
+      - CHOKIDAR_USEPOLLING=true

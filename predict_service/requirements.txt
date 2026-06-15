@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+ultralytics
+pillow
+opencv-python
+ffmpeg-python
+torch --extra-index-url https://download.pytorch.org/whl/cpu
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+multipart
+python-dotenv

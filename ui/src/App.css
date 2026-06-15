@@ -1,8 +1,19 @@
+/* ==========================================================================
+   1. VARIABILE ȘI SETĂRI GLOBALE
+   ========================================================================== */
 :root {
   --bg-main: #ffffff;      
   --bg-header: #bcbdbdc3;    
   --text-main: #202124;   
   --border-line: #cbd5e0;
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --danger-color: #ff3b30;
+  --danger-hover: #d32f2f;
+  --success-color: #27ae60;
+  --success-dark: #2ecc71;
+  --warning-color: #e67e22;
+  --warning-dark: #ffb84d;
 }
 
 .dark-theme {
@@ -30,6 +41,21 @@ body {
   min-height: 100vh;
 }
 
+.content-body {
+  max-width: 900px;
+  margin: 0 auto; 
+  padding: 0 20px 50px 20px;
+  background-color: var(--bg-main);
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   2. HEADER ȘI CONTROALE NAVIGARE
+   ========================================================================== */
 .welcome-header {
   display: flex;
   justify-content: space-between; 
@@ -46,6 +72,28 @@ body {
   text-align: left; 
 }
 
+.user-nav-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.welcome-user-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.welcome-header h1 {
+  flex: 2;                     
+  margin: 0 !important;        
+  font-size: 2.2rem;           
+  color: var(--text-main);
+  text-align: center;
+  font-weight: 800;
+}
+
 .header-controls {
   position: static !important; 
   flex: 1;
@@ -55,25 +103,26 @@ body {
   align-items: center;
 }
 
-.welcome-header h1 {
-  flex: 2;                     
-  margin: 0 !important;        
-  font-size: 2.2rem;           
-  color: var(--text-main);
-  text-align: center;
+/* Butoane Globale / Navigare */
+.history-toggle-btn, 
+.history-toggle-btn.back-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s ease;
 }
 
-
-.welcome-user-text {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-main);
+.history-toggle-btn:hover, 
+.history-toggle-btn.back-btn:hover {
+  background-color: var(--primary-hover);
 }
 
 .theme-toggle-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
   background: none; 
   border: none;     
   color: var(--text-main); 
@@ -89,37 +138,11 @@ body {
   opacity: 0.7; 
 }
 
-.welcome-header h1 {
-  margin: 0;
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-
-.user-nav-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-
-.history-section {
-  padding-top: 30px; 
-}
-
-
-.history-card {
-  margin-bottom: 30px !important;
-  margin-top: 30px !important;
-}
-
-.history-toggle-btn {
-  background-color: #007bff;
+.logout-btn {
+  background-color: var(--danger-color);
   color: white;
   border: none;
-  padding: 6px 14px;
+  padding: 8px 14px;
   border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
@@ -127,104 +150,30 @@ body {
   transition: background-color 0.2s ease;
 }
 
-.history-toggle-btn:hover {
-  background-color: #0056b3;
+.logout-btn:hover {
+  background-color: var(--danger-hover);
 }
 
-
-.history-toggle-btn.back-btn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.2s ease;
-}
-
-.history-toggle-btn.back-btn:hover {
-  background-color: #0056b3;
-}
-
-
-.history-filename-sub {
-  font-size: 0.9rem;
-  font-weight: 400;
-  opacity: 0.7;
-}
-
-.content-body {
-  max-width: 900px;
-  margin: 0 auto; 
-  padding: 0 20px 50px 20px;
+/* ==========================================================================
+   3. SECȚIUNEA DE UPLOAD ȘI INCĂRCARE IMAGINE
+   ========================================================================== */
+.upload-section {
   background-color: var(--bg-main);
-}
-
-.prediction-header-container{
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.toggle-photos-btn {
-  align-self: flex-start;
-  width: fit-content;          
-  padding: 6px 12px;
-  background-color: transparent;
-  color: #007bff;
-  border: 1px solid #007bff;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-top: 5px;
-}
-.toggle-photos-btn:hover {
-  background-color: #007bff;
-  color: white;
-}
-
-.animated-fade-in {
-  animation: fadeIn 0.3s ease-out;
-}
-
-@keyframes fadeIn {
-  from { 
-    opacity: 0; 
-    transform: translateY(-5px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
-
-
-
-h1{
-  color: #2c3e50;
-  margin-bottom: 30px;
-}
-
-.upload-section{
-  background-color: #fff;
+  border: 1px solid var(--border-line);
   margin-top: 20px;
   margin-bottom: 30px;
   padding: 40px;
-  border: 2px #181818;
-  border-color: #181818;
   border-radius: 12px;
+  transition: background-color 0.2s ease;
 }
 
-.upload-section:hover{
-  background-color: #bcbdbdc3;
+.upload-section:hover {
+  background-color: var(--bg-header);
 }
 
-.file-input{
-  margin-bottom: 20px;
+.file-input {
+  margin: 10px 0 20px 0;
+  font-size: 14px;
 }
 
 .image-preview-container {
@@ -237,8 +186,14 @@ h1{
   background-color: transparent; 
   border-radius: 12px;
   overflow: hidden; 
-  border: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.input-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  display: block;
 }
 
 .remove-image-btn {
@@ -257,7 +212,6 @@ h1{
   display: flex;
   justify-content: center;
   align-items: center;
-  
   opacity: 0;
   transform: scale(0.8);
   transition: all 0.2s ease-in-out;
@@ -270,82 +224,86 @@ h1{
 }
 
 .remove-image-btn:hover {
-  background-color: #ff3b30;
+  background-color: var(--danger-color);
   transform: scale(1.1) !important; 
 }
 
-.input-preview-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; 
-  display: block;
-}
-
-.file-input {
-  margin: 10px 0 20px 0;
-  font-size: 14px;
-}
-
-.scan-button{
+.scan-button {
   padding: 12px 25px;
   cursor: pointer;
-  background-color: #007bff;
+  background-color: var(--primary-color);
   color: white;
-  border:none;
+  border: none;
   border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
   transition: background-color 0.2s;
 }
 
-.scan-button:hover:not(:disabled){
-  background-color: #0056b3;
+.scan-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
 }
 
-.scan-button:disabled{
+.scan-button:disabled {
   background-color: #a0aec0;
-  cursor:not-allowed;
+  cursor: not-allowed;
 }
 
-.results-card{
+/* ==========================================================================
+   4. CARDUL DE REZULTATE ȘI PREDICȚII
+   ========================================================================== */
+.results-card {
   text-align: left;
-  background-color: #ffffff;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-line);
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  color: #1a1a1b;
+  color: var(--text-main);
   margin-bottom: 25px !important;
 }
 
-.results-card h3{
+.results-card h3 {
   margin-top: 0;
   font-size: 1.2rem;
-  color: #202124;
+  color: var(--text-main);
 }
 
-.filename-highlight{
-  color: #007bff;
+.filename-highlight {
+  color: var(--primary-color);
 }
 
-.prediction-list{
+.prediction-list {
   list-style: none;
   padding: 0;
   margin: 20px 0;
 }
 
-.prediction-item{
+.prediction-item {
   padding: 15px;
   margin: 16px 0 !important;
-  border: 1px solid #edf2f7;
+  border: 1px solid var(--border-line);
   border-radius: 10px;
-  color: #202124;
-  background-color: #fff;
+  color: var(--text-main);
+  background-color: var(--bg-main);
   transition: transform 0.2s;
 }
 
 .prediction-item.top-match {
   background-color: #b0e8bf;
-  border: 1px solid #c6f6d5;
+  border-color: #c6f6d5;
+}
+
+.dark-theme .prediction-item.top-match {
+  background-color: #1e4620;
+  border-color: #27672a;
+  color: #e6fffa;
+}
+
+.prediction-header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .prediction-header {
@@ -357,6 +315,56 @@ h1{
 .prediction-header.bold {
   font-weight: bold;
   font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   5. EVENT COMPONENTE ADIȚIONALE (IMAGINI SIMILARE, ERORI, WARNINGS)
+   ========================================================================== */
+.prediction-actions-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;                 
+  justify-content: flex-start; 
+  margin-top: 10px;
+  width: 100%;
+}
+
+.toggle-photos-btn {
+  align-self: flex-start;
+  width: fit-content;          
+  padding: 6px 12px;
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggle-photos-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.euro-badge-textbox {
+  background-color: rgba(39, 174, 96, 0.06); 
+  border: 1px solid rgba(39, 174, 96, 0.25); 
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--success-color);                                           
+  white-space: nowrap;                        
+  display: inline-flex;
+  align-items: center;
+}
+
+.dark-theme .euro-badge-textbox {
+  background-color: rgba(46, 204, 113, 0.08); 
+  border: 1px solid rgba(46, 204, 113, 0.35);  
+  color: var(--success-dark);                                            
 }
 
 .similar-images-container {
@@ -372,7 +380,7 @@ h1{
   object-fit: cover;
   object-position: center;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-line);
   cursor: zoom-in;
   transition: transform 0.2s ease;
 }
@@ -382,89 +390,17 @@ h1{
   z-index: 10;
 }
 
-.prediction-actions-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;                 
-  justify-content: flex-start; 
-  margin-top: 10px;
-  width: 100%;
-}
-
-
-.euro-badge-textbox {
-  background-color: rgba(39, 174, 96, 0.06); 
-  border: 1px solid rgba(39, 174, 96, 0.25); 
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-size: 0.85rem;
+/* Warnings & Alerte */
+.low-confidence-text {
+  margin: 10px 0 20px 0;
+  font-size: 0.95rem;
   font-weight: 500;
-  color: #27ae60;                             
-  white-space: nowrap;                        
-  display: inline-flex;
-  align-items: center;
+  text-align: left;
+  color: var(--warning-color); 
 }
 
-.dark-theme .euro-badge-textbox {
-  background-color: rgba(46, 204, 113, 0.08); 
-  border: 1px solid rgba(46, 204, 113, 0.35);  
-  color: #2ecc71;                             
-}
-
-.header-controls {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.theme-toggle-btn {
-  position: static !important; 
-  color: var(--text-main); 
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-
-.logout-btn {
-  background-color: #ff3b30;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.2s ease;
-}
-
-.logout-btn:hover {
-  background-color: #d32f2f;
-}
-
-.dark-theme .prediction-item {
-  background-color: #292a2d;
-  border-color: #3c4043;
-  color: #ffffff;
-}
-
-.dark-theme .results-card {
-  background-color: #292a2d;
-  color: #ffffff;
-}
-
-.dark-theme .results-card h3 {
-  color: #ffffff;
-}
-
-.dark-theme .prediction-item.top-match {
-  background-color: #1e4620;
-  border-color: #27672a;
-  color: #e6fffa;
+.dark-theme .low-confidence-text {
+  color: var(--warning-dark); 
 }
 
 .results-card.error-card {
@@ -501,6 +437,23 @@ h1{
   color: #ff6666;
 }
 
+/* ==========================================================================
+   6. ISTORIC ȘI ANIMAȚII
+   ========================================================================== */
+.history-section {
+  padding-top: 30px; 
+}
+
+.history-card {
+  margin: 30px 0 !important;
+}
+
+.history-filename-sub {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
 .history-image-container {
   width: 100%;
   max-width: 400px;         
@@ -518,14 +471,17 @@ h1{
   display: block;
 }
 
-.low-confidence-text {
-  margin: 10px 0 20px 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-align: left;
-  color: #e67e22; 
+.animated-fade-in {
+  animation: fadeIn 0.3s ease-out;
 }
 
-.dark-theme .low-confidence-text {
-  color: #ffb84d; 
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(-5px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
 }
