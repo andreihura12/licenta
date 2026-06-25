@@ -1,6 +1,3 @@
-/* ==========================================================================
-   1. VARIABILE ȘI SETĂRI GLOBALE
-   ========================================================================== */
 :root {
   --bg-main: #ffffff;      
   --bg-header: #bcbdbdc3;    
@@ -39,13 +36,18 @@ body {
   text-align: center;
   background-color: var(--bg-main); 
   min-height: 100vh;
+  position: relative;
+  box-sizing: border-box;
 }
+
 
 .content-body {
   max-width: 900px;
   margin: 0 auto; 
   padding: 0 20px 50px 20px;
   background-color: var(--bg-main);
+  padding: 40px 20px 80px 20px; 
+  box-sizing: border-box;
 }
 
 h1 {
@@ -53,9 +55,7 @@ h1 {
   margin-bottom: 30px;
 }
 
-/* ==========================================================================
-   2. HEADER ȘI CONTROALE NAVIGARE
-   ========================================================================== */
+
 .welcome-header {
   display: flex;
   justify-content: space-between; 
@@ -103,7 +103,7 @@ h1 {
   align-items: center;
 }
 
-/* Butoane Globale / Navigare */
+
 .history-toggle-btn, 
 .history-toggle-btn.back-btn {
   background-color: var(--primary-color);
@@ -154,9 +154,7 @@ h1 {
   background-color: var(--danger-hover);
 }
 
-/* ==========================================================================
-   3. SECȚIUNEA DE UPLOAD ȘI INCĂRCARE IMAGINE
-   ========================================================================== */
+
 .upload-section {
   background-color: var(--bg-main);
   border: 1px solid var(--border-line);
@@ -249,9 +247,7 @@ h1 {
   cursor: not-allowed;
 }
 
-/* ==========================================================================
-   4. CARDUL DE REZULTATE ȘI PREDICȚII
-   ========================================================================== */
+
 .results-card {
   text-align: left;
   background-color: var(--bg-main);
@@ -317,9 +313,7 @@ h1 {
   font-size: 1.1rem;
 }
 
-/* ==========================================================================
-   5. EVENT COMPONENTE ADIȚIONALE (IMAGINI SIMILARE, ERORI, WARNINGS)
-   ========================================================================== */
+
 .prediction-actions-wrapper {
   display: flex;
   align-items: center;
@@ -327,6 +321,13 @@ h1 {
   justify-content: flex-start; 
   margin-top: 10px;
   width: 100%;
+  flex-wrap: wrap;
+}
+
+.euro-badges-container {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 6px;        
 }
 
 .toggle-photos-btn {
@@ -355,16 +356,16 @@ h1 {
   padding: 5px 12px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--success-color);                                           
-  white-space: nowrap;                        
+  color: var(--success-color);                                                                             
   display: inline-flex;
   align-items: center;
+  white-space: normal;
 }
 
 .dark-theme .euro-badge-textbox {
   background-color: rgba(46, 204, 113, 0.08); 
   border: 1px solid rgba(46, 204, 113, 0.35);  
-  color: var(--success-dark);                                            
+  color: var(--success-dark);                                                                             
 }
 
 .similar-images-container {
@@ -390,7 +391,7 @@ h1 {
   z-index: 10;
 }
 
-/* Warnings & Alerte */
+
 .low-confidence-text {
   margin: 10px 0 20px 0;
   font-size: 0.95rem;
@@ -437,9 +438,6 @@ h1 {
   color: #ff6666;
 }
 
-/* ==========================================================================
-   6. ISTORIC ȘI ANIMAȚII
-   ========================================================================== */
 .history-section {
   padding-top: 30px; 
 }
@@ -473,6 +471,25 @@ h1 {
 
 .animated-fade-in {
   animation: fadeIn 0.3s ease-out;
+}
+
+.welcome-footer {
+  width: 100%;
+  padding: 15px 40px;
+  background-color: var(--bg-header);
+  border-top: 1px solid var(--border-line);
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
 }
 
 @keyframes fadeIn {

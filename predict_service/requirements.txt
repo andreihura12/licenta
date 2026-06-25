@@ -11,4 +11,5 @@ python-jose[cryptography]
 passlib[bcrypt]
 bcrypt
 multipart
+python-multipart
 python-dotenv

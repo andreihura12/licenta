@@ -2,11 +2,7 @@ from fastapi import APIRouter, File, UploadFile, Depends, HTTPException,status
 from sqlalchemy.orm import Session
 from ultralytics import YOLO
 import io
-import re
 from PIL import Image
-import cv2
-import subprocess
-from fastapi.responses import FileResponse
 import os
 import hashlib
 import database, models, schemas
@@ -16,9 +12,7 @@ router = APIRouter(prefix="/predict", tags=["Prediction"])
 
 BASE_URL="http://127.0.0.1:8002"
 SAVED_FOLDER="salvate_istoric"
-VIDEO_DIR="salvate_video"
 os.makedirs(SAVED_FOLDER, exist_ok=True)
-os.makedirs(VIDEO_DIR, exist_ok=True)
 
 model_detectie=YOLO("yolov8m.pt")
 model_clasificare=YOLO("weights/clasificare_best.pt")
@@ -91,7 +85,7 @@ def determina_subnorma_euro6(car_model_str: str) -> str | None:
             norme_compatibile.append(norma["name"])
 
     if not norme_compatibile:
-        return "Euro 1 sau mai vechi"
+        return "Euro 1 or older"
 
     norme_compatibile.reverse()
     return ", ".join(norme_compatibile)

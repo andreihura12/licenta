@@ -9,6 +9,8 @@ services:
       - "8001:8001"
     volumes:
       - ./auth_service/auth:/app/auth
+    env_file:
+      - ./auth_service/.env
     environment:
       - PYTHONUNBUFFERED=1
 
@@ -23,6 +25,8 @@ services:
       - ./predict_service/history:/app/history
       - ./predict_service/datasets_yolo:/app/datasets_yolo
       - ./predict_service/weights:/app/weights
+    env_file:
+      - ./predict_service/.env
     environment:
       - PYTHONUNBUFFERED=1
 

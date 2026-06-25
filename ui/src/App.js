@@ -26,8 +26,12 @@ const PredictionItem=({pred,index})=>{
           )}
 
           {pred.euro_class&&(
-            <div className="euro-badge-textbox">
-              {pred.euro_class}
+            <div className="euro-badges-container">
+              {pred.euro_class.split(/,\s*/).map((norma,idx)=>(
+                <span key={idx} className="euro-badge-textbox">
+                  {norma}
+                </span>
+              ))}
             </div>
           )}
         </div>
@@ -153,9 +157,6 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
      <h1>{view === 'scan' ? 'Main page' : 'History'}</h1>
 
      <div className="header-controls">
-      <button className="theme-toggle-btn" onClick={toggleTheme}>
-        {darkMode ? 'Dark Mode: ON': 'Dark Mode: OFF'}
-      </button>
       <button className="logout-btn" onClick={handleLogout}>
         Disconnect
       </button>
@@ -282,13 +283,20 @@ const MainApp=({token, username, handleLogout, darkMode, toggleTheme})=> {
         </div>
       )}
     </main>
+    <footer className="welcome-footer">
+      <div className="footer-right">
+        <button className="theme-toggle-btn" onClick={toggleTheme}>
+        {darkMode ? 'Dark Mode: ON': 'Dark Mode: OFF'}
+        </button>
+      </div>
+    </footer>
    </div>
  );
 };
 
 function App(){
   const [token, setToken]=useState(localStorage.getItem('token'));
-  const [darkMode, setDarkMode]=useState(true);
+  const [darkMode, setDarkMode]=useState(false);
   const [username, setUsername]= useState('');
 
   useEffect(() => {

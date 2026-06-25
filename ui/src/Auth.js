@@ -4,7 +4,8 @@ import './Auth.css';
 
 const Auth = ({ setToken, darkMode, toggleTheme }) => {
   const [view, setView] = useState('landing');
-  const [formData, setFormData] = useState({ username: '', email: '', password: '' });
+  const [formData, setFormData] = useState({ username: '', email: '', password: ''});
+  const [showPassword, setShowPassword]=useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,13 +35,7 @@ const Auth = ({ setToken, darkMode, toggleTheme }) => {
   return (
     <div className={`app-container ${darkMode ? 'dark-theme' : ''}`}>
       <header className="welcome-header">
-        <div className="header-left"></div>
         <h1>Welcome to car recognition</h1>
-        <div className="header-controls">
-          <button className="theme-toggle-btn" onClick={toggleTheme}>
-            {darkMode ? 'DarkMode: On' : 'DarkMode: OFF'}
-          </button>
-        </div>
       </header>
 
       <main className="content-body">
@@ -91,14 +86,23 @@ const Auth = ({ setToken, darkMode, toggleTheme }) => {
 
                 <div className="input-field">
                   <label>Password</label>
-                  <input
-                    className="auth-input"
-                    type="password"
-                    placeholder="********"
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    required
-                  />
+                  <div className="password-wrapper">
+                    <input
+                      className="auth-input"
+                      type={showPassword? "text" : "password"}
+                      placeholder={showPassword? "Password" : "********"}
+                      value={formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      required
+                    />
+                    <button
+                      type="button"
+                      className="password-toggle-btn"
+                      onClick={() => setShowPassword(!showPassword)}                  
+                    >
+                      {showPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
                 </div>
 
                 <button className="scan-button" type="submit">
@@ -113,6 +117,13 @@ const Auth = ({ setToken, darkMode, toggleTheme }) => {
           )}
         </div>
       </main>
+      <footer className="welcome-footer">
+        <div className="footer-right">
+          <button className="theme-toggle-btn" onClick={toggleTheme}>
+          {darkMode ? 'Dark Mode: ON': 'Dark Mode: OFF'}
+          </button>
+        </div>
+      </footer>
     </div>
   );
 };

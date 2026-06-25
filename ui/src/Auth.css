@@ -1,5 +1,7 @@
 .welcome-header h1 {
+  display: block;
   text-align: center;
+  margin: 0 auto;
   width: 100%;
 }
 
@@ -99,6 +101,35 @@
   outline: none;
   border-color: #007bff;
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.auth-input.password-input {
+  padding-right: 55px; 
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--primary-color); 
+  font-weight: 600;
+  padding: 0;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  opacity: 0.8;
 }
 
 .back-link {
